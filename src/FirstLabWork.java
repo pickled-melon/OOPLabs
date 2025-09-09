@@ -64,19 +64,38 @@ public class FirstLabWork {
                 case "c":
                     System.out.println("Текст задания " + choice_response + "\nДан одномерный числовой массив, определить число всевозможных комбинаций из двух элементов данного массива таким образом чтобы первый элемент в паре был меньше второго более чем в два раза;");
 
-                    int arrayLength; // Длина одномерного массива
+                    String arrayLengthString; // Длина одномерного массива, полученная от пользователя
+                    int arrayLength = 0; // Длина одномерного массива
 
                     do {
                         System.out.print("Введите длину одномерного массива: ");
-                        arrayLength = scanner.nextInt();
-                    } while (arrayLength < 1);
+                        arrayLengthString = scanner.next();
+
+                        if (!isIntegerNumber(arrayLengthString))
+                            System.out.println("Длина массива должна быть натуральным числом!");
+                        else {
+                            arrayLength = Integer.parseInt(arrayLengthString);
+
+                            if (arrayLength < 1)
+                                System.out.println("Длина массива должна быть натуральным числом!");
+                        }
+                    } while (!isIntegerNumber(arrayLengthString) || arrayLength < 1);
 
                     double[] numbersArray = new double[arrayLength]; // Одномерный числовой массив
 
+                    String tempNumber; // Переменная для хранения значения элемента массива, введённого пользователем
+
                     // Ввод элементов массива
                     for (int i = 0; i < arrayLength; i++) {
-                        System.out.print("array[" + i + "] = ");
-                        numbersArray[i] = scanner.nextDouble();
+                        do {
+                            System.out.print("array[" + i + "] = ");
+                            tempNumber = scanner.next();
+
+                            if (isDoubleNumber(tempNumber))
+                                numbersArray[i] = Double.parseDouble(tempNumber);
+                            else
+                                System.out.println("Элемент массива должен быть вещественным числом!");
+                        } while (!isDoubleNumber(tempNumber));
                     }
 
                     int combinationNumber = 0; // Число подходящих комбинаций
@@ -84,7 +103,8 @@ public class FirstLabWork {
                     // Подсчёт количества пар, в которых первое число меньше второго в 2 раза
                     for (int i = 0; i < arrayLength; i++) {
                         for (int j = 0; j < arrayLength; j++) {
-                            if (numbersArray[j] / numbersArray[i] > 2)
+                            // Проверяем, чтобы числа были разными элементами, числа имени один знак и первое число было более, чем в 2 раза меньше второго
+                            if (i != j && numbersArray[i] * numbersArray[j] > 0 && numbersArray[i] < numbersArray[j] / 2)
                                 combinationNumber++;
                         }
                     }
@@ -202,5 +222,35 @@ public class FirstLabWork {
         }
 
         return resultArray.toArray(new String[0]);
+    }
+
+    /**
+     * Функция, определяющая, можно ли представить строку как целое число
+     * @param sourceString Строка для проверки
+     * @return true - если строку можно представить как целое, иначе - false
+     */
+    private static boolean isIntegerNumber(String sourceString) {
+        try {
+            Integer.parseInt(sourceString);
+            return true;
+        }
+        catch (NumberFormatException e) {
+            return false;
+        }
+    }
+
+    /**
+     * Функция, определяющая, можно ли представить строку как вещественное число
+     * @param sourceString Строка для проверки
+     * @return true - если строку можно представить как вещественное, иначе - false
+     */
+    private static boolean isDoubleNumber(String sourceString) {
+        try {
+            Double.parseDouble(sourceString);
+            return true;
+        }
+        catch (NumberFormatException e) {
+            return false;
+        }
     }
 }
